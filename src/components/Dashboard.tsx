@@ -3,6 +3,7 @@ import { useNavigate, useOutletContext } from "react-router-dom";
 import { useAuthStore } from "../store/AuthStore";
 import { useLedgerStore } from "../store/LedgerStore";
 import "../styles/Dashboard.css";
+import { PageHeader } from "./MobileTopBar";
 import type {
   AccountType,
   CategoriesType,
@@ -58,15 +59,7 @@ export function Dashboard() {
 
   return (
     <main className="dashboard-main" aria-labelledby="dashboard-title">
-      <div className="page-header">
-        <div>
-          <h2 id="dashboard-title" className="page-title">
-            Dashboard
-          </h2>
-          <p className="page-subtitle">Your overview for today</p>
-        </div>
-      </div>
-
+      <PageHeader title="Dashboard" subtitle="Your overview for today" />
       {/* 1. Total Balance */}
       {isLoading ? (
         <div className="card skeleton-card">
@@ -88,12 +81,12 @@ export function Dashboard() {
               maximumFractionDigits: 2,
             })}
           </h1>
-          <div className="filter-container">
-            <label htmlFor="filter-account" className="filter-label">
+          <div className="dashboard-filter-container">
+            <label htmlFor="filter-account" className="dashboard-filter-label">
               Account
             </label>
             <select
-              id="filter-account"
+              id="dashboard-filter-account"
               value={selectedAccountId ?? ""}
               onChange={(e) => {
                 const value = e.target.value;

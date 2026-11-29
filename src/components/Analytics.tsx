@@ -2,6 +2,7 @@ import { useOutletContext } from "react-router-dom";
 import type { OutletContextType } from "./Dashboard";
 import { HorizontalChart } from "./HorizontalChart";
 import "../styles/Analytics.css";
+import { PageHeader } from "./MobileTopBar";
 
 export function Analytics() {
   const { accounts, transactions, selectedAccountId, setSelectedAccountId } =
@@ -32,36 +33,31 @@ export function Analytics() {
 
   return (
     <section className="analysis-page" aria-labelledby="analysis-title">
-      <header className="page-header">
-        <h2 id="analysis-title" className="page-title">
-          Analysis
-        </h2>
+      <PageHeader title="Analysis" subtitle="Breakdown of expenses" />
+      <nav className="account-filter" aria-label="Filter by account">
+        <button
+          type="button"
+          className={`account-filter-btn ${selectedAccountId === null ? "is-active" : ""} analysis-filter-btn`}
+          onClick={() => setSelectedAccountId(null)}
+        >
+          All Accounts
+        </button>
 
-        <nav className="account-filter" aria-label="Filter by account">
-          <button
-            type="button"
-            className={`account-filter-btn ${selectedAccountId === null ? "is-active" : ""} analysis-filter-btn`}
-            onClick={() => setSelectedAccountId(null)}
-          >
-            All Accounts
-          </button>
-
-          {accountList.map((acc) => {
-            const isSelected = selectedAccountId === acc.id;
-            return (
-              <button
-                key={acc.id}
-                type="button"
-                className={`account-filter-btn ${isSelected ? "is-active" : ""} analysis-filter-btn`}
-                aria-pressed={isSelected}
-                onClick={() => handleAccountSelect(acc.id)}
-              >
-                {acc.name}
-              </button>
-            );
-          })}
-        </nav>
-      </header>
+        {accountList.map((acc) => {
+          const isSelected = selectedAccountId === acc.id;
+          return (
+            <button
+              key={acc.id}
+              type="button"
+              className={`account-filter-btn ${isSelected ? "is-active" : ""} analysis-filter-btn`}
+              aria-pressed={isSelected}
+              onClick={() => handleAccountSelect(acc.id)}
+            >
+              {acc.name}
+            </button>
+          );
+        })}
+      </nav>
 
       <div className="kpi-grid" role="region" aria-label="Cash flow summary">
         <article className="kpi-card kpi-card--inflow">

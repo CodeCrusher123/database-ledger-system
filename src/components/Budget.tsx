@@ -2,6 +2,7 @@ import { useOutletContext } from "react-router-dom";
 import type { OutletContextType } from "./Dashboard";
 import { useMemo, useState } from "react";
 import { useLedgerStore } from "../store/LedgerStore";
+import { PageHeader } from "./MobileTopBar";
 import "../styles/Budget.css";
 
 export function Budget() {
@@ -62,24 +63,16 @@ export function Budget() {
 
   return (
     <section className="budget-container" aria-labelledby="budget-title">
-      <header className="page-header">
-        <div>
-          <h2 id="budget-title" className="page-title">
-            Monthly Budget
-          </h2>
-          <p className="page-subtitle">Month</p>
-        </div>
-
-        <div className="budget-month-wrap">
-          <input
-            id="budget-month"
-            className="budget-month-input"
-            type="month"
-            value={selectedMonth}
-            onChange={(e) => setSelectedMonth(e.target.value)}
-          />
-        </div>
-      </header>
+      <PageHeader title="Budget" subtitle="Monthly Budget" />
+      <div className="budget-month-wrap">
+        <input
+          id="budget-month"
+          className="budget-month-input"
+          type="month"
+          value={selectedMonth}
+          onChange={(e) => setSelectedMonth(e.target.value)}
+        />
+      </div>
       {hasDataForMonth ? (
         <>
           <section className="budget-overview" aria-label="Budget overview">

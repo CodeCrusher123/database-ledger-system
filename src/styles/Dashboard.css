@@ -9,13 +9,13 @@
   color: var(--text);
 }
 
-.filter-container {
+.dashboard-filter-container {
   display: flex;
-  align-items: center;
+  flex-direction: column;
   gap: 12px;
 }
 
-.filter-container select {
+.dashboard-filter-container select {
   padding: 8px 12px;
   border: 1px solid var(--dropdown-border);
   border-radius: 8px;
@@ -25,7 +25,7 @@
   font-size: 16px;
 }
 
-.filter-container select:hover {
+.dashboard-filter-container select:hover {
   background: var(--dropdown-hover-bg);
 }
 

@@ -3,6 +3,7 @@ import type { Transactions, TransactionType } from "../utilities/LedgerTypes";
 import { assertNever } from "./SideBar";
 import type { OutletContextType } from "./Dashboard";
 import { useOutletContext } from "react-router-dom";
+import { PageHeader } from "./MobileTopBar";
 import "../styles/Transactions.css";
 
 interface TransactionCardProps {
@@ -170,18 +171,10 @@ export function TransactionsPage() {
       aria-labelledby="transactions-title"
     >
       {/*Top Header section*/}
-      <header className="page-header">
-        <div>
-          <h2 id="transactions-title" className="page-title">
-            Transactions
-          </h2>
-          <p className="page-subtitle">
-            Showing {transactionsFilter.length} transactions
-          </p>
-        </div>
-        {/*Placeholder for Transaction button*/}
-        <button type="button">Add Transaction</button>
-      </header>
+      <PageHeader
+        title="Transactions"
+        subtitle={`Showing ${transactionsFilter.length} transactions`}
+      />
 
       {/*Filter/Dropdown section*/}
       <section className="filter-container" aria-label="Filter transactions">
@@ -225,6 +218,11 @@ export function TransactionsPage() {
               </option>
             ))}
           </select>
+        </div>
+        <div className="filter-field">
+          <button type="button" className="transaction-btn">
+            Add Transaction
+          </button>
         </div>
       </section>
 
