@@ -5,16 +5,19 @@ import { useLedgerStore } from "../store/LedgerStore";
 import { useAuthStore } from "../store/AuthStore";
 import { useThemeStore } from "../store/ThemeStore";
 import { MobileNav } from "../components/MobileNav";
+import { MobileMenu } from "../components/MobileMenu";
 import "../styles/Layout.css";
 
 export function Layout() {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const status = useAuthStore((s) => s.status);
   const accounts = useLedgerStore((s) => s.accounts);
   const transactions = useLedgerStore((s) => s.transactions);
   const categories = useLedgerStore((s) => s.categories);
   const fetchAll = useLedgerStore((s) => s.fetchAll);
   const theme = useThemeStore((s) => s.theme);
+  const setIsMenuOpen = useThemeStore((s) => s.setIsMenuOpen);
   const availableAccounts = accounts.state === "loaded" ? accounts.data : [];
   const availableCategories =
     categories.state === "loaded" ? categories.data : [];
@@ -35,15 +38,10 @@ export function Layout() {
     if (status.state === "authenticated") fetchAll();
   }, [status, fetchAll]);
 
-  function ScrollToTop() {
-    const { pathname } = useLocation();
-
-    useEffect(() => {
-      window.scrollTo(0, 0);
-    }, [pathname]);
-
-    return null;
-  }
+  useEffect(() => {
+    setIsMenuOpen(false);
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   const accountsMap = useMemo(() => {
     const map = new Map<string, string>();
@@ -63,7 +61,6 @@ export function Layout() {
 
   return (
     <div className="layout">
-      <ScrollToTop />
       <SideBar
         selectedAccountId={selectedAccountId}
         onSelectAccount={(id) =>
@@ -85,6 +82,7 @@ export function Layout() {
           }}
         />
       </main>
+      <MobileMenu />
       <MobileNav />
     </div>
   );

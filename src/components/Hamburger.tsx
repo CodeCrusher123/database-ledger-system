@@ -9,6 +9,7 @@ export function HamburgerMenu() {
   const signOut = useAuthStore((s) => s.signOut);
   const theme = useThemeStore((s) => s.theme);
   const toggleTheme = useThemeStore((s) => s.toggleTheme);
+
   async function handleSignOut() {
     await signOut();
     navigate("/signin");

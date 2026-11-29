@@ -10,14 +10,15 @@
   min-height: 100%;
 }
 
-/* Header */
+/* Budget Month */
 
-.budget-header {
+.budget-month-wrap {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
+  justify-content: flex-start;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .budget-month-label {
@@ -35,9 +36,13 @@
   font-size: 14px;
   color: var(--text);
   outline: none;
-  min-width: 170px;
-  flex-shrink: 0;
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+  flex: 0 1 auto;
   box-sizing: border-box;
+  color-scheme: light;
+  accent-color: var(--primary);
 }
 
 .budget-month-input:focus {
@@ -262,8 +267,14 @@
     gap: 14px;
   }
 
+  .budget-month-wrap {
+    width: 100%;
+    max-width: 100%;
+  }
+
   .budget-month-input {
     width: 100%;
+    max-width: 100%;
     min-width: 0;
   }
 
