@@ -36,48 +36,11 @@ main {
   gap: 16px;
   margin-bottom: 20px;
 }
-.menu-button {
-  display: none;
-  align-items: center;
-  justify-content: center;
-
-  width: 42px;
-  height: 42px;
-  padding: 0;
-
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--surface);
-  color: var(--text-primary);
-
-  cursor: pointer;
-  transition:
-    background-color 180ms ease,
-    border-color 180ms ease,
-    transform 180ms ease;
-}
-
-.menu-button:hover {
-  background: var(--surface-subtle);
-  border-color: var(--primary);
-}
-
-.menu-button:active {
-  transform: scale(0.94);
-}
-
-.menu-button:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 3px;
-}
 
 /* Mobile */
 @media (max-width: 768px) {
   .layout {
     flex-direction: column;
-  }
-  .menu-button {
-    display: inline-flex;
   }
 
   .mobile-layout-nav {

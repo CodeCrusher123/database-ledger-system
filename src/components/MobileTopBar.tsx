@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { MobileMenuButton } from "./MobileMenuButton";
-import "../styles/Layout.css";
 
 export type PageHeaderProps = {
   title: string;

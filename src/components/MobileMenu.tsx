@@ -1,9 +1,9 @@
-import { useEffect } from "react";
 import { useThemeStore } from "../store/ThemeStore";
 import { useAuthStore } from "../store/AuthStore";
 import { GithubIcon } from "../icons/GitHubIcon";
 import { LinkedinIcon } from "../icons/LinkedIn";
-import { Sun, Moon, LogOut, X, ExternalLink, User } from "lucide-react";
+import { Sun, Moon, LogOut, ExternalLink, User } from "lucide-react";
+import { useEffect } from "react";
 import "../styles/MobileMenu.css";
 
 export function MobileMenu() {
@@ -13,14 +13,21 @@ export function MobileMenu() {
   const theme = useThemeStore((s) => s.theme);
   const toggleTheme = useThemeStore((s) => s.toggleTheme);
 
-  // Lock body scrolling while the menu is open
   useEffect(() => {
     if (!isMenuOpen) return;
-    const originalOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+
+    const html = document.documentElement;
+    const body = document.body;
+
+    const prevHtmlOverflow = html.style.overflow;
+    const prevBodyOverflow = body.style.overflow;
+
+    html.style.overflow = "hidden";
+    body.style.overflow = "hidden";
 
     return () => {
-      document.body.style.overflow = originalOverflow;
+      html.style.overflow = prevHtmlOverflow;
+      body.style.overflow = prevBodyOverflow;
     };
   }, [isMenuOpen]);
 
@@ -41,16 +48,6 @@ export function MobileMenu() {
         aria-label="Mobile Menu"
       >
         {/* Top bar with inside close button */}
-        <div className="mobile-menu-header">
-          <button
-            type="button"
-            className="menu-button"
-            onClick={() => setIsMenuOpen(false)}
-            aria-label="Close Menu"
-          >
-            <X size={15} strokeWidth={2} />
-          </button>
-        </div>
 
         <div className="mobile-menu-content">
           <div className="mobile-menu-top">
