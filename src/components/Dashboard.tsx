@@ -82,7 +82,10 @@ export function Dashboard() {
             })}
           </h1>
           <div className="dashboard-filter-container">
-            <label htmlFor="filter-account" className="dashboard-filter-label">
+            <label
+              htmlFor="dashboard-filter-account"
+              className="dashboard-filter-label"
+            >
               Account
             </label>
             <select

@@ -144,6 +144,9 @@
 }
 
 @media (max-width: 768px) {
+  .transactions-layout {
+    padding: 16px;
+  }
   .transaction-container {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
