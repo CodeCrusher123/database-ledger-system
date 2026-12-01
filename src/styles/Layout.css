@@ -123,9 +123,3 @@ main {
     padding-bottom: 110px;
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .menu-button {
-    transition: none;
-  }
-}

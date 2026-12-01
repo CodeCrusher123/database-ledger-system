@@ -1,58 +1,6 @@
 /* Menu Button*/
 .menu-button {
   display: none;
-  align-items: center;
-  justify-content: center;
-
-  width: 42px;
-  height: 42px;
-  padding: 0;
-  z-index: 120;
-
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--surface);
-  color: var(--text-primary);
-
-  cursor: pointer;
-  transition:
-    background-color 180ms ease,
-    border-color 180ms ease,
-    transform 180ms ease;
-}
-
-.menu-button:hover {
-  background: var(--surface-subtle);
-  border-color: var(--primary);
-}
-
-.menu-button:active {
-  transform: scale(0.94);
-}
-
-.menu-button:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 3px;
-}
-/* --- Morph: Menu -> X --- */
-.menu-button svg {
-  transition:
-    transform 220ms ease,
-    opacity 180ms ease;
-}
-
-/* When menu is open */
-.menu-button.is-open {
-  border-color: var(--accent);
-  box-shadow: 0 0 14px rgba(201, 168, 106, 0.35);
-}
-
-.menu-button.is-open svg {
-  transform: rotate(90deg) scale(1.05);
-}
-
-.menu-button.is-open:hover {
-  border-color: var(--accent);
 }
 
 /* Backdrop - Layered above bottom nav (z-index: 101) */
@@ -240,11 +188,56 @@
 @media (max-width: 768px) {
   .menu-button {
     display: inline-flex;
-  }
-}
+    align-items: center;
+    justify-content: center;
 
-@media (prefers-reduced-motion: reduce) {
-  .menu-button {
-    transition: none;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    z-index: 120;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+
+    cursor: pointer;
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      transform 180ms ease;
+  }
+  .menu-button:hover {
+    background: var(--surface-subtle);
+    border-color: var(--primary);
+  }
+
+  .menu-button:active {
+    transform: scale(0.94);
+  }
+
+  .menu-button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+  }
+  /* --- Morph: Menu -> X --- */
+  .menu-button.menu-icon {
+    transition:
+      transform 220ms ease,
+      opacity 180ms ease;
+  }
+
+  /* When menu is open */
+  .menu-button.is-open {
+    border-color: var(--accent);
+    box-shadow: 0 0 14px rgba(201, 168, 106, 0.35);
+  }
+
+  .menu-button.is-open.menu-icon {
+    transform: rotate(90deg) scale(1.05);
+  }
+
+  .menu-button.is-open:hover {
+    border-color: var(--accent);
   }
 }

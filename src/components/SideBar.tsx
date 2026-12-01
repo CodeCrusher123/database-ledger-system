@@ -1,7 +1,7 @@
 import { NavLink } from "react-router-dom";
 import { useLedgerStore } from "../store/LedgerStore";
 import type { AccountType } from "../utilities/LedgerTypes";
-import { HamburgerMenu } from "./Hamburger";
+import { HamburgerMenu } from "./DesktopMenu";
 import "../styles/SideBar.css";
 
 export const menuArray = [

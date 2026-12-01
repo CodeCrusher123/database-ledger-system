@@ -1,0 +1,145 @@
+.hamburger-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ---------- Social link rows ---------- */
+.desktop-menu-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.desktop-menu-section-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #888;
+  padding: 4px 14px 2px;
+}
+
+.desktop-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  min-height: 36px;
+  padding: 7px 14px;
+
+  border: none;
+  border-radius: 8px;
+
+  color: #cdd6f4;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+
+  background: transparent;
+  cursor: pointer;
+  text-decoration: none;
+
+  transition: background-color 150ms ease;
+}
+
+.desktop-menu-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.desktop-menu-item-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.desktop-menu-link-icon {
+  flex-shrink: 0;
+  opacity: 0.45;
+  transition: opacity 150ms ease;
+}
+
+.desktop-menu-item:hover .desktop-menu-link-icon {
+  opacity: 0.8;
+}
+
+/* ---------- Footer button row ---------- */
+.desktop-menu-btn-container {
+  display: flex;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+/* Shared button base */
+.theme-toggler,
+.signout-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  flex: 1;
+  min-height: 36px;
+  padding: 7px 12px;
+
+  border: none;
+  border-radius: 8px;
+
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background-color 150ms ease,
+    transform 150ms ease,
+    box-shadow 150ms ease;
+}
+
+/* Theme Toggle — deep violet / indigo */
+.theme-toggler {
+  background: rgba(52, 211, 153, 0.15);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.theme-toggler:hover {
+  background: rgba(52, 211, 153, 0.25);
+  border-color: rgba(52, 211, 153, 0.5);
+}
+
+/* Sign Out — warm coral / tomato */
+.signout-button {
+  background: rgba(244, 63, 94, 0.5);
+  border: 1px solid rgba(244, 244, 244, 0.2);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.signout-button:hover {
+  background: rgba(244, 63, 94, 0.6);
+  border-color: rgba(244, 244, 244, 0.5);
+}
+
+/* Interaction */
+.theme-toggler:active,
+.signout-button:active {
+  transform: scale(0.97);
+}
+
+.theme-toggler:focus-visible,
+.signout-button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.theme-toggler:disabled,
+.signout-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}

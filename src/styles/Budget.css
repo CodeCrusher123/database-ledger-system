@@ -197,7 +197,7 @@
 .category-card-edit,
 .category-card-save {
   background: var(--primary);
-  color: #ffffff;
+  color: var(--surface);
   border: none;
   border-radius: 8px;
   padding: 9px 14px;

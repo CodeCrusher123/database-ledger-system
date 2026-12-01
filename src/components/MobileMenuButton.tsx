@@ -15,9 +15,14 @@ export function MobileMenuButton() {
       onClick={toggleMenu}
     >
       {isMenuOpen ? (
-        <X size={15} strokeWidth={2} aria-hidden="true" />
+        <X size={15} strokeWidth={2} aria-hidden="true" className="menu-icon" />
       ) : (
-        <Menu size={15} strokeWidth={2} aria-hidden="true" />
+        <Menu
+          size={15}
+          strokeWidth={2}
+          aria-hidden="true"
+          className="menu-icon"
+        />
       )}
     </button>
   );

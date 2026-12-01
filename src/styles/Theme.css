@@ -1,9 +1,3 @@
-/* LedgerPulse - theme.css
-   Single source of truth for colors.
-   Import this once in main.tsx / App.tsx.
-   All component CSS files should use var(--...) only, no hex codes.
-*/
-
 /* ---------- LIGHT MODE - Champagne + Cream ---------- */
 :root {
   --bg: #f7f3ea;
@@ -62,12 +56,7 @@
   /* ---------- Sidebar footer buttons: frosted glass + warm accents ----------*/
 }
 
-/* ---------- DARK MODE - Charcoal Night + Soft Gold ----------
-   Different feel from light mode on purpose:
-   - Base is charcoal, not green, so it reads as true dark mode
-   - Gold is softer / muted so it doesn't glow at night
-   - Green is kept only as a subtle tint, not the main background
-*/
+/* ---------- DARK MODE - Charcoal Night + Soft Gold ----------*/
 [data-theme="dark"] {
   --bg: #0c0f0e;
   --surface: #151a18;
