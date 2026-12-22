@@ -141,6 +141,26 @@
   border-color: var(--border);
 }
 
+.secondary-btn {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.secondary-btn:hover {
+  background: var(--surface-subtle);
+  border-color: var(--border);
+}
+
 /* --- Recent Transactions --- */
 .recent-tx-list {
   list-style: none;
