@@ -4,6 +4,7 @@ import { assertNever } from "./SideBar";
 import type { OutletContextType } from "./Dashboard";
 import { useOutletContext } from "react-router-dom";
 import { PageHeader } from "./MobileTopBar";
+import { useLedgerStore } from "../store/LedgerStore";
 import "../styles/Transactions.css";
 
 interface TransactionCardProps {
@@ -95,8 +96,9 @@ export function TransactionCard({
               {transactionsFilter.map((tx) => {
                 const accountName =
                   accountsMap.get(tx.account_id) ?? "Unknown Account";
-                const categoryName =
-                  categoriesMap.get(tx.category_id) ?? "Unknown Category";
+                const categoryName = tx.category_id
+                  ? (categoriesMap.get(tx.category_id) ?? "Unknown Category")
+                  : "Unknown Category";
 
                 return (
                   <tr key={tx.id}>
@@ -142,6 +144,8 @@ export function TransactionsPage() {
     accountsMap,
     categoriesMap,
   } = useOutletContext<OutletContextType>();
+  const addTransaction = useLedgerStore((s) => s.addTransaction);
+  const [isEditing, setIsEditing] = useState<boolean>(false);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
 
   const availableAccounts = accounts.state === "loaded" ? accounts.data : [];
@@ -219,11 +223,36 @@ export function TransactionsPage() {
             ))}
           </select>
         </div>
-        <div className="filter-field">
-          <button type="button" className="transaction-btn">
-            Add Transaction
-          </button>
-        </div>
+        {isEditing ? (
+          <div>
+            <form
+              className="transaction-card-form"
+              onSubmit={async (e) => {
+                e.preventDefault();
+              }}
+            >
+              <select>
+                {availableAccounts.map((acc) => (
+                  <option value={acc.id} key={acc.id}>
+                    {acc.name}
+                  </option>
+                ))}
+              </select>
+            </form>
+            <p>Hello, it is working</p>
+            <button onClick={() => setIsEditing(false)}>Cancel</button>
+          </div>
+        ) : (
+          <div className="filter-field">
+            <button
+              type="button"
+              className="transaction-btn"
+              onClick={() => setIsEditing(true)}
+            >
+              Add Transaction
+            </button>
+          </div>
+        )}
       </section>
 
       {/*Main Transaction section*/}

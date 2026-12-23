@@ -71,7 +71,7 @@ export interface LedgerStore {
   updateCategoryBudget: (
     id: string,
     monthly_budget_cents: number,
-  ) => Promise<{ error: Error }>;
+  ) => Promise<{ error: Error | null }>;
 }
 
 export type SelectCategory =
