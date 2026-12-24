@@ -229,12 +229,52 @@ export function TransactionsPage() {
               className="transaction-card-form"
               onSubmit={async (e) => {
                 e.preventDefault();
+                if (!selectedAccountId) return;
+
+                const form = new FormData(e.currentTarget);
+                const description = String(
+                  form.get("description") ?? "",
+                ).trim();
+                const amount = Number(form.get("amount"));
+                const category = String(form.get("category")) || null;
               }}
             >
-              <select>
+              <select
+                name="account"
+                value={selectedAccountId ?? ""}
+                onChange={(e) =>
+                  setSelectedAccountId(
+                    e.target.value === "" ? null : e.target.value,
+                  )
+                }
+                required
+              >
+                <option value="" disabled>
+                  select an account
+                </option>
                 {availableAccounts.map((acc) => (
                   <option value={acc.id} key={acc.id}>
                     {acc.name}
+                  </option>
+                ))}
+              </select>
+
+              <label htmlFor="transaction-amount">Amount</label>
+              <input
+                name="amount"
+                placeholder="Amount"
+                type="number"
+                step={0.01}
+              />
+
+              <label htmlFor="transaction-description">Description</label>
+              <input name="description" placeholder="Description" type="text" />
+
+              <select name="category">
+                <option value="">Uncategorized</option>
+                {categoryList.map((cat) => (
+                  <option value={cat.id} key={cat.id}>
+                    {cat.name}
                   </option>
                 ))}
               </select>
