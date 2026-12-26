@@ -5,6 +5,7 @@ import type { OutletContextType } from "./Dashboard";
 import { useOutletContext } from "react-router-dom";
 import { PageHeader } from "./MobileTopBar";
 import { useLedgerStore } from "../store/LedgerStore";
+import { AddTransactionForm } from "./AddTransactionForm";
 import "../styles/Transactions.css";
 
 interface TransactionCardProps {
@@ -144,11 +145,12 @@ export function TransactionsPage() {
     accountsMap,
     categoriesMap,
   } = useOutletContext<OutletContextType>();
-  const addTransaction = useLedgerStore((s) => s.addTransaction);
+
   const [isEditing, setIsEditing] = useState<boolean>(false);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
 
   const availableAccounts = accounts.state === "loaded" ? accounts.data : [];
+  const defaultAccountId = selectedAccountId ?? availableAccounts[0]?.id;
 
   const allTransactions = useMemo(() => {
     if (transactions.state !== "loaded") return [];
@@ -168,6 +170,10 @@ export function TransactionsPage() {
   }, [allTransactions, selectedCategory]);
 
   const categoryList = categories.state == "loaded" ? categories.data : [];
+
+  function onClose() {
+    setIsEditing(false);
+  }
 
   return (
     <section
@@ -224,69 +230,18 @@ export function TransactionsPage() {
           </select>
         </div>
         {isEditing ? (
-          <div>
-            <form
-              className="transaction-card-form"
-              onSubmit={async (e) => {
-                e.preventDefault();
-                if (!selectedAccountId) return;
-
-                const form = new FormData(e.currentTarget);
-                const description = String(
-                  form.get("description") ?? "",
-                ).trim();
-                const amount = Number(form.get("amount"));
-                const category = String(form.get("category")) || null;
-              }}
-            >
-              <select
-                name="account"
-                value={selectedAccountId ?? ""}
-                onChange={(e) =>
-                  setSelectedAccountId(
-                    e.target.value === "" ? null : e.target.value,
-                  )
-                }
-                required
-              >
-                <option value="" disabled>
-                  select an account
-                </option>
-                {availableAccounts.map((acc) => (
-                  <option value={acc.id} key={acc.id}>
-                    {acc.name}
-                  </option>
-                ))}
-              </select>
-
-              <label htmlFor="transaction-amount">Amount</label>
-              <input
-                name="amount"
-                placeholder="Amount"
-                type="number"
-                step={0.01}
-              />
-
-              <label htmlFor="transaction-description">Description</label>
-              <input name="description" placeholder="Description" type="text" />
-
-              <select name="category">
-                <option value="">Uncategorized</option>
-                {categoryList.map((cat) => (
-                  <option value={cat.id} key={cat.id}>
-                    {cat.name}
-                  </option>
-                ))}
-              </select>
-            </form>
-            <p>Hello, it is working</p>
-            <button onClick={() => setIsEditing(false)}>Cancel</button>
-          </div>
+          <AddTransactionForm
+            accounts={availableAccounts}
+            categoryList={categoryList}
+            defaultAccount={defaultAccountId}
+            onClose={onClose}
+          />
         ) : (
           <div className="filter-field">
             <button
               type="button"
               className="transaction-btn"
+              disabled={availableAccounts.length === 0}
               onClick={() => setIsEditing(true)}
             >
               Add Transaction
