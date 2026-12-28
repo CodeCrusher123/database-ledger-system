@@ -9,6 +9,7 @@ import type {
   CategoriesType,
   TransactionType,
 } from "../utilities/LedgerTypes";
+import { byNewest } from "../utilities/LedgerTypes";
 
 export type OutletContextType = {
   accounts: AccountType;
@@ -52,7 +53,7 @@ export function Dashboard() {
     const filtered = selectedAccountId
       ? transactions.data.filter((t) => t.account_id === selectedAccountId)
       : transactions.data;
-    return filtered.slice(0, 6);
+    return filtered.toSorted(byNewest).slice(0, 6);
   }, [transactions, selectedAccountId]);
 
   const isLoading = accounts.state === "idle" || accounts.state === "loading";

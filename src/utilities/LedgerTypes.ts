@@ -84,3 +84,11 @@ export type SelectCategory =
   | "emergency"
   | "clothing"
   | "others";
+
+export function byNewest(a: Transactions, b: Transactions) {
+  return (
+    new Date(b.transaction_date).getTime() -
+      new Date(a.transaction_date).getTime() ||
+    new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+  );
+}

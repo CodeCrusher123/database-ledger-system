@@ -1,5 +1,6 @@
 import { useState, useMemo } from "react";
 import type { Transactions, TransactionType } from "../utilities/LedgerTypes";
+import { byNewest } from "../utilities/LedgerTypes";
 import { assertNever } from "./SideBar";
 import type { OutletContextType } from "./Dashboard";
 import { useOutletContext } from "react-router-dom";
@@ -93,7 +94,7 @@ export function TransactionCard({
               </tr>
             </thead>
             <tbody>
-              {transactionsFilter.map((tx) => {
+              {transactionsFilter.toSorted(byNewest).map((tx) => {
                 const accountName =
                   accountsMap.get(tx.account_id) ?? "Unknown Account";
                 const categoryName = tx.category_id
