@@ -4,7 +4,6 @@ import { assertNever } from "./SideBar";
 import type { OutletContextType } from "./Dashboard";
 import { useOutletContext } from "react-router-dom";
 import { PageHeader } from "./MobileTopBar";
-import { useLedgerStore } from "../store/LedgerStore";
 import { AddTransactionForm } from "./AddTransactionForm";
 import "../styles/Transactions.css";
 
@@ -171,10 +170,6 @@ export function TransactionsPage() {
 
   const categoryList = categories.state == "loaded" ? categories.data : [];
 
-  function onClose() {
-    setIsEditing(false);
-  }
-
   return (
     <section
       className="transactions-layout"
@@ -229,25 +224,25 @@ export function TransactionsPage() {
             ))}
           </select>
         </div>
-        {isEditing ? (
-          <AddTransactionForm
-            accounts={availableAccounts}
-            categoryList={categoryList}
-            defaultAccount={defaultAccountId}
-            onClose={onClose}
-          />
-        ) : (
-          <div className="filter-field">
-            <button
-              type="button"
-              className="transaction-btn"
-              disabled={availableAccounts.length === 0}
-              onClick={() => setIsEditing(true)}
-            >
-              Add Transaction
-            </button>
-          </div>
-        )}
+        <div className="filter-field add-transaction">
+          <button
+            type="button"
+            className="transaction-btn"
+            disabled={availableAccounts.length === 0}
+            onClick={() => setIsEditing(true)}
+            style={{ visibility: isEditing ? "hidden" : "visible" }}
+          >
+            Add Transaction
+          </button>
+          {isEditing && (
+            <AddTransactionForm
+              accounts={availableAccounts}
+              categoryList={categoryList}
+              defaultAccount={defaultAccountId}
+              onClose={() => setIsEditing(false)}
+            />
+          )}
+        </div>
       </section>
 
       {/*Main Transaction section*/}

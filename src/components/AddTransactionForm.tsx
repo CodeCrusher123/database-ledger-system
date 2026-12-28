@@ -1,8 +1,9 @@
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
 import { type Accounts, type Categories } from "../utilities/LedgerTypes";
 import { useLedgerStore } from "../store/LedgerStore";
+import "../styles/Transactions.css";
 
-interface AddTransactionFormProp {
+interface AddTransactionFormProps {
   accounts: Accounts[];
   categoryList: Categories[];
   defaultAccount: string;
@@ -14,7 +15,7 @@ export function AddTransactionForm({
   categoryList,
   defaultAccount,
   onClose,
-}: AddTransactionFormProp) {
+}: AddTransactionFormProps) {
   const addTransaction = useLedgerStore((s) => s.addTransaction);
   const [formError, setFormError] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
@@ -47,5 +48,60 @@ export function AddTransactionForm({
     else onClose();
   }
 
-  return <div></div>;
+  return (
+    <form className="transaction-card-form" onSubmit={handleSubmit}>
+      <label htmlFor="transaction-account">Account</label>
+      <select
+        id="transaction-account"
+        name="account"
+        defaultValue={defaultAccount}
+        key={defaultAccount}
+        required
+      >
+        {accounts.map((acc) => (
+          <option value={acc.id} key={acc.id}>
+            {acc.name}
+          </option>
+        ))}
+      </select>
+
+      <label htmlFor="transaction-amount">Amount</label>
+      <input
+        id="transaction-amount"
+        name="amount"
+        type="number"
+        step="0.01"
+        placeholder="Use - for expenses"
+        required
+        autoFocus
+      />
+
+      <label htmlFor="transaction-description">Description</label>
+      <input
+        id="transaction-description"
+        name="description"
+        type="text"
+        placeholder="Description"
+      />
+
+      <label htmlFor="transaction-category">Category</label>
+      <select id="transaction-category" name="category">
+        <option value="">Uncategorized</option>
+        {categoryList.map((cat) => (
+          <option value={cat.id} key={cat.id}>
+            {cat.name}
+          </option>
+        ))}
+      </select>
+
+      {formError && <p role="alert">{formError}</p>}
+
+      <button type="submit" disabled={isSaving}>
+        {isSaving ? "Saving..." : "Save"}
+      </button>
+      <button type="button" onClick={onClose} disabled={isSaving}>
+        Cancel
+      </button>
+    </form>
+  );
 }

@@ -131,6 +131,108 @@
   width: 70%;
 }
 
+/* --- Add Transaction Form --- */
+.transaction-card-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  animation: form-in 180ms ease-out;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.form-field input,
+.form-field select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: 16px;
+  color: var(--dropdown-text);
+  background: var(--dropdown-bg);
+  border: 1px solid var(--dropdown-border);
+  border-radius: 8px;
+}
+
+.form-field input:focus-visible,
+.form-field select:focus-visible,
+.transaction-cancel-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.transaction-card-form [role="alert"] {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--error);
+  font-size: 14px;
+}
+
+.form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.transaction-cancel-btn {
+  padding: 9px 16px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.transaction-btn:disabled,
+.transaction-cancel-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.add-transaction {
+  position: relative;
+}
+
+.add-transaction .transaction-card-form {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  width: 320px;
+  grid-template-columns: 1fr;
+  box-sizing: border-box;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+  transform-origin: top left;
+}
+
+@keyframes form-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .transaction-card-form {
+    animation: none;
+  }
+}
+
 @keyframes pulse {
   0% {
     opacity: 0.6;
@@ -159,6 +261,10 @@
   .filter-container {
     flex-direction: column-reverse;
     align-items: stretch;
+    width: 100%;
+  }
+
+  .add-transaction .transaction-card-form {
     width: 100%;
   }
 }
