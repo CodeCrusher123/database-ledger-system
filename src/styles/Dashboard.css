@@ -27,6 +27,7 @@
 
 .dashboard-filter-container select:hover {
   background: var(--dropdown-hover-bg);
+  border-color: var(--primary-hover);
 }
 
 .quick-actions-card {

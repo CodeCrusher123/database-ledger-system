@@ -68,6 +68,7 @@ export function AddTransactionForm({
       <label htmlFor="transaction-amount">Amount</label>
       <input
         id="transaction-amount"
+        className="transaction-form-input"
         name="amount"
         type="number"
         step="0.01"
@@ -79,6 +80,7 @@ export function AddTransactionForm({
       <label htmlFor="transaction-description">Description</label>
       <input
         id="transaction-description"
+        className="transaction-form-input"
         name="description"
         type="text"
         placeholder="Description"
@@ -96,10 +98,19 @@ export function AddTransactionForm({
 
       {formError && <p role="alert">{formError}</p>}
 
-      <button type="submit" disabled={isSaving}>
+      <button
+        type="submit"
+        disabled={isSaving}
+        className="transaction-save-btn"
+      >
         {isSaving ? "Saving..." : "Save"}
       </button>
-      <button type="button" onClick={onClose} disabled={isSaving}>
+      <button
+        type="button"
+        onClick={onClose}
+        disabled={isSaving}
+        className="transaction-cancel-btn"
+      >
         Cancel
       </button>
     </form>

@@ -53,6 +53,13 @@
   --glass-shadow: rgba(15, 61, 46, 0.18);
   --mobile-active-text: #ffffff;
 
+  --save-bg: #15803d;
+  --save-text: #ffffff;
+  --save-hover: #166534;
+  --cancel-bg: #b91c1c;
+  --cancel-text: #ffffff;
+  --cancel-hover: #991b1b;
+
   /* ---------- Sidebar footer buttons: frosted glass + warm accents ----------*/
 }
 
@@ -110,6 +117,13 @@
   --glass-border: rgba(236, 231, 218, 0.14);
   --glass-shadow: rgba(0, 0, 0, 0.45);
   --mobile-active-text: #0c0f0e;
+
+  --save-bg: #22c55e;
+  --save-text: #052e16;
+  --save-hover: #4ade80;
+  --cancel-bg: #f87171;
+  --cancel-text: #450a0a;
+  --cancel-hover: #fca5a5;
 
   /* ---------- Sidebar footer buttons (dark) ----------*/
 }

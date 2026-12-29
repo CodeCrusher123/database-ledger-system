@@ -85,10 +85,9 @@ export type SelectCategory =
   | "clothing"
   | "others";
 
-export function byNewest(a: Transactions, b: Transactions) {
+export function byNewest(a: Transactions, b: Transactions): number {
   return (
-    new Date(b.transaction_date).getTime() -
-      new Date(a.transaction_date).getTime() ||
-    new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+    b.transaction_date.localeCompare(a.transaction_date) ||
+    b.created_at.localeCompare(a.created_at)
   );
 }
