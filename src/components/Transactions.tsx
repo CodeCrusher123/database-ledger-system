@@ -6,6 +6,7 @@ import type { OutletContextType } from "./Dashboard";
 import { useOutletContext } from "react-router-dom";
 import { PageHeader } from "./MobileTopBar";
 import { AddTransactionForm } from "./AddTransactionForm";
+import { motion, AnimatePresence } from "motion/react";
 import "../styles/Transactions.css";
 
 interface TransactionCardProps {
@@ -230,19 +231,32 @@ export function TransactionsPage() {
             type="button"
             className="transaction-btn"
             disabled={availableAccounts.length === 0}
-            onClick={() => setIsEditing(true)}
-            style={{ visibility: isEditing ? "hidden" : "visible" }}
+            onClick={() => {
+              setIsEditing(!isEditing);
+            }}
           >
             Add Transaction
           </button>
-          {isEditing && (
-            <AddTransactionForm
-              accounts={availableAccounts}
-              categoryList={categoryList}
-              defaultAccount={defaultAccountId}
-              onClose={() => setIsEditing(false)}
-            />
-          )}
+
+          <AnimatePresence>
+            {isEditing && (
+              <motion.div
+                key="transaction-form"
+                className="transaction-form-anim"
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ type: "spring", duration: 0.3, bounce: 0 }}
+              >
+                <AddTransactionForm
+                  accounts={availableAccounts}
+                  categoryList={categoryList}
+                  defaultAccount={defaultAccountId}
+                  onClose={() => setIsEditing(false)}
+                />
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </section>
 
