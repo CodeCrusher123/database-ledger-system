@@ -50,11 +50,14 @@ export function Budget() {
     totalBudgeted > 0 ? (totalSpent / totalBudgeted) * 100 : 0;
 
   const getStatus = (budgeted: number, percent: number) => {
-    if (budgeted === 0) return "No Budget";
-    if (percent > 100) return "Exceeded";
-    if (percent >= 80) return "Nearing Limit";
-    return "On Track";
+    if (budgeted === 0) return { label: "No Budget", tone: "empty" };
+    if (percent > 100) return { label: "Exceeded", tone: "exceeded" };
+    if (percent === 100) return { label: "Limit Reached", tone: "limit" };
+    if (percent >= 80) return { label: "Nearing Limit", tone: "warn" };
+    return { label: "On Track", tone: "ok" };
   };
+
+  const totalProgressBar = getStatus(totalBudgeted, totalPercent);
 
   const displayBudgeted = hasDataForMonth ? totalBudgeted : 0;
   const displaySpent = hasDataForMonth ? totalSpent : 0;
@@ -105,7 +108,7 @@ export function Budget() {
               aria-valuemax={100}
             >
               <div
-                className="budget-overview-bar-fill"
+                className={`budget-overview-bar-fill status-${totalProgressBar.tone}`}
                 style={{ width: `${Math.min(totalPercent, 100)}%` }}
               />
             </div>
@@ -121,7 +124,7 @@ export function Budget() {
                 const budgeted = cat.monthly_budget_cents;
                 const remaining = budgeted - spent;
                 const percent = budgeted > 0 ? (spent / budgeted) * 100 : 0;
-                const status = getStatus(budgeted, percent);
+                const { label, tone } = getStatus(budgeted, percent);
                 const isEditing = selectedCategory === cat.id;
 
                 return (
@@ -147,12 +150,12 @@ export function Budget() {
                         aria-valuemax={100}
                       >
                         <div
-                          className="category-card-bar-fill"
+                          className={`category-card-bar-fill status-${tone}`}
                           style={{ width: `${Math.min(percent, 100)}%` }}
                         />
                       </div>
                       <p className="category-card-percent">
-                        {Math.round(percent)}% - {status}
+                        {Math.round(percent)}% - {label}
                       </p>
 
                       {isEditing ? (

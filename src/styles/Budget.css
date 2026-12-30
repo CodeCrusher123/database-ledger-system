@@ -192,6 +192,28 @@
   color: var(--muted);
 }
 
+.category-card-bar-fill {
+  transition:
+    width 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.status-empty {
+  background-color: transparent;
+}
+.status-ok {
+  background-color: #4caf50;
+} /* muted green */
+.status-warn {
+  background-color: #e6953b;
+} /* warm amber/orange */
+.status-limit {
+  background-color: #e05252;
+} /* soft red */
+.status-over {
+  background-color: #9b6bc7;
+} /* muted purple */
+
 /* Form + buttons */
 
 .category-card-edit,

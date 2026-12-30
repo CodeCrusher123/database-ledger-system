@@ -1,4 +1,10 @@
-import { useEffect, useMemo, type Dispatch, type SetStateAction } from "react";
+import {
+  useEffect,
+  useMemo,
+  useState,
+  type Dispatch,
+  type SetStateAction,
+} from "react";
 import { useNavigate, useOutletContext } from "react-router-dom";
 import { useAuthStore } from "../store/AuthStore";
 import { useLedgerStore } from "../store/LedgerStore";
@@ -10,6 +16,7 @@ import type {
   TransactionType,
 } from "../utilities/LedgerTypes";
 import { byNewest } from "../utilities/LedgerTypes";
+import { motion, AnimatePresence } from "motion/react";
 
 export type OutletContextType = {
   accounts: AccountType;
@@ -29,6 +36,11 @@ export function Dashboard() {
 
   const getBalance = useLedgerStore((s) => s.getBalance);
   const fetchAll = useLedgerStore((s) => s.fetchAll);
+  const addAccount = useLedgerStore((s) => s.addAccount);
+
+  const [isEditing, setIsEditing] = useState<boolean>(false);
+  const [isSaving, setIsSaving] = useState<boolean>(false);
+  const [formError, setFormError] = useState<string | null>(null);
 
   useEffect(() => {
     if (status.state === "unauthenticated") navigate("/signin");
@@ -57,6 +69,32 @@ export function Dashboard() {
   }, [transactions, selectedAccountId]);
 
   const isLoading = accounts.state === "idle" || accounts.state === "loading";
+
+  async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
+    e.preventDefault();
+
+    const form = new FormData(e.currentTarget);
+    const accountName = String(form.get("account-name") ?? "").trim();
+
+    if (!accountName) {
+      setFormError("Account name can't be empty");
+      return;
+    }
+    if (accountName.length > 50) {
+      setFormError("Account name can't be longer than 50 characters");
+      return;
+    }
+
+    setFormError(null);
+    setIsSaving(true);
+    const { error } = await addAccount({
+      name: accountName,
+    });
+    setIsSaving(false);
+
+    if (error) setFormError(error.message);
+    else setIsEditing(false);
+  }
 
   return (
     <main className="dashboard-main" aria-labelledby="dashboard-title">
@@ -123,13 +161,66 @@ export function Dashboard() {
       )}
 
       {/* 2. Quick Actions - always visible */}
-      <div className="card quick-actions-card">
-        <button type="button" className="primary-btn">
+      <div className="card quick-actions-card add-account">
+        <button
+          type="button"
+          className="primary-btn"
+          onClick={() => {
+            navigate("/transactions");
+          }}
+        >
           Add Transaction
         </button>
-        <button type="button" className="secondary-btn">
+        <button
+          type="button"
+          className="secondary-btn"
+          onClick={() => setIsEditing(!isEditing)}
+        >
           Add Account
         </button>
+
+        <AnimatePresence>
+          {isEditing && (
+            <motion.div
+              key="account-name-form"
+              className="account-form-anim"
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              transition={{ type: "spring", duration: 0.3, bounce: 0 }}
+            >
+              <form className="account-name-form" onSubmit={handleSubmit}>
+                <label htmlFor="account-name-input">Account Name</label>
+                <input
+                  id="account-name-input"
+                  className="account-name-input"
+                  name="account-name"
+                  type="text"
+                  placeholder="name of your New Account"
+                  required
+                  autoFocus
+                />
+
+                {formError && <p role="alert">{formError}</p>}
+                <button
+                  type="submit"
+                  disabled={isSaving}
+                  className="account-save-btn"
+                >
+                  Save
+                </button>
+                <button
+                  type="button"
+                  disabled={isSaving}
+                  className="account-cancel-btn"
+                  onClick={() => setIsEditing(false)}
+                >
+                  Cancel
+                </button>
+              </form>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
       {/* 3. Recent Transactions */}
