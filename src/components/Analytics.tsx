@@ -1,6 +1,8 @@
 import { useOutletContext } from "react-router-dom";
 import type { OutletContextType } from "./Dashboard";
-import { HorizontalChart } from "./HorizontalChart";
+import { ExpenseByCategoryChart } from "./ExpenseByCategoryChart";
+import { SpendingDistributionChart } from "./SpendingDistributionChart";
+import { SpendingTrendChart } from "./SpendingTrendingChart";
 import "../styles/Analytics.css";
 import { PageHeader } from "./MobileTopBar";
 
@@ -85,7 +87,9 @@ export function Analytics() {
           </p>
         </article>
       </div>
-      <HorizontalChart />
+      <ExpenseByCategoryChart />
+      <SpendingDistributionChart />
+      <SpendingTrendChart />
     </section>
   );
 }

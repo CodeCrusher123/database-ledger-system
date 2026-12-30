@@ -54,8 +54,9 @@ export function HorizontalChart() {
       (acc, transaction) => {
         if (transaction.amount_cents > 0) return acc;
 
-        const category =
-          categoriesMap.get(transaction.category_id) ?? "Uncategorized";
+        const category = transaction.category_id
+          ? (categoriesMap.get(transaction.category_id) ?? "Uncategorized")
+          : "Uncategorized";
 
         acc[category] =
           (acc[category] ?? 0) + Math.abs(transaction.amount_cents);
@@ -212,7 +213,7 @@ export function HorizontalChart() {
 
                 <Tooltip
                   cursor={false}
-                  formatter={(value: number) => [
+                  formatter={(value) => [
                     formatRupees(Number(value)),
                     "Expenses",
                   ]}
@@ -277,7 +278,7 @@ export function HorizontalChart() {
 
                   <Tooltip
                     wrapperClassName="category-chart-tooltip"
-                    formatter={(value: number, name) => [
+                    formatter={(value, name) => [
                       formatRupees(Number(value)),
                       formatCategoryName(String(name ?? "")),
                     ]}

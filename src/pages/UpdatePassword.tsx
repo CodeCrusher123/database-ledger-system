@@ -2,12 +2,14 @@ import { useState } from "react";
 import { supabase } from "../lib/supabaseClient";
 import { useAuthStore } from "../store/AuthStore";
 import { useNavigate, Link } from "react-router-dom";
+import { Eye, EyeOff } from "lucide-react";
 import "../styles/Auth.css";
 
 export function UpdatePassword() {
   // 1. FORM elements
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [showPassword, setShowPassword] = useState<boolean>(false);
   const [loading, setLoading] = useState(false);
   const [localError, setLocalError] = useState<string | null>(null);
 
@@ -65,30 +67,50 @@ export function UpdatePassword() {
             <label htmlFor="update-new-password" className="auth-label">
               New password
             </label>
-            <input
-              id="update-new-password"
-              className="auth-input"
-              type="password"
-              placeholder="Create a new password"
-              value={newPassword}
-              onChange={(e) => setNewPassword(e.target.value)}
-              required
-            />
+            <div className="password-wrapper">
+              <input
+                id="update-new-password"
+                className="auth-input"
+                type={showPassword ? "text" : "password"}
+                placeholder="Create a new password"
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+                required
+              />
+              <button
+                type="button"
+                className="show-password-btn"
+                aria-label={showPassword ? "Hide Password" : "Show Password"}
+                onClick={() => setShowPassword(!showPassword)}
+              >
+                {showPassword ? <Eye size={18} /> : <EyeOff size={18} />}
+              </button>
+            </div>
           </div>
 
           <div className="auth-field">
             <label htmlFor="update-confirm-password" className="auth-label">
               Confirm password
             </label>
-            <input
-              id="update-confirm-password"
-              className="auth-input"
-              type="password"
-              placeholder="Confirm new password"
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              required
-            />
+            <div className="password-wrapper">
+              <input
+                id="update-confirm-password"
+                className="auth-input"
+                type={showPassword ? "text" : "password"}
+                placeholder="Confirm new password"
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                required
+              />
+              <button
+                type="button"
+                className="show-password-btn"
+                aria-label={showPassword ? "Hide Password" : "Show Password"}
+                onClick={() => setShowPassword(!showPassword)}
+              >
+                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+              </button>
+            </div>
           </div>
 
           {localError && (

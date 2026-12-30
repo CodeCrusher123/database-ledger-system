@@ -17,6 +17,7 @@ import type {
 } from "../utilities/LedgerTypes";
 import { byNewest } from "../utilities/LedgerTypes";
 import { motion, AnimatePresence } from "motion/react";
+import { SpendingDistributionChart } from "./SpendingDistributionChart";
 
 export type OutletContextType = {
   accounts: AccountType;
@@ -283,7 +284,7 @@ export function Dashboard() {
             View analytics →
           </button>
         </div>
-        <p className="empty-state-text">Coming soon — chart will go here.</p>
+        <SpendingDistributionChart />
         <button
           type="button"
           className="secondary-btn"
