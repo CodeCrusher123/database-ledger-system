@@ -16,6 +16,22 @@
   --auth-success-bg: #f0fdf4;
 }
 
+:root[data-theme="dark"] {
+  --auth-bg: #0f1512;
+  --auth-card: #161f1a;
+  --auth-primary: #c9a86a;
+  --auth-primary-hover: #d8bb82;
+  --auth-gold: #d8bb82;
+  --auth-text: #ece7dc;
+  --auth-muted: #8f9a92;
+  --auth-border: #26332c;
+  --auth-input-bg: #1b251f;
+  --auth-error: #f87171;
+  --auth-error-bg: #2a1516;
+  --auth-success: #4ade80;
+  --auth-success-bg: #12241a;
+}
+
 /* Page shell — centers the card */
 .auth-page {
   min-height: 100vh;
@@ -27,6 +43,34 @@
   background: var(--auth-bg);
   font-family: "Inter", system-ui, sans-serif;
   color: var(--auth-text);
+}
+
+.auth-theme-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--auth-border);
+  border-radius: 0.5rem;
+  background: var(--auth-card);
+  color: var(--auth-text);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.auth-theme-toggle:hover {
+  background: var(--auth-primary);
+  color: #fff;
+  border-color: var(--auth-primary);
 }
 
 /* Card */

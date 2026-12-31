@@ -3,6 +3,7 @@ import { supabase } from "../lib/supabaseClient";
 import { useAuthStore } from "../store/AuthStore";
 import { useNavigate, Link } from "react-router-dom";
 import { Eye, EyeOff } from "lucide-react";
+import { ThemeToggle } from "../components/ThemeToggle";
 import "../styles/Auth.css";
 
 export function UpdatePassword() {
@@ -46,6 +47,7 @@ export function UpdatePassword() {
   return (
     <main className="auth-page">
       <section className="auth-card" aria-labelledby="update-title">
+        <ThemeToggle className="auth-theme-toggle" />
         <header>
           <p className="auth-logo">LedgerPulse</p>
           <h1 id="update-title" className="auth-title">

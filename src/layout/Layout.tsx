@@ -16,7 +16,6 @@ export function Layout() {
   const transactions = useLedgerStore((s) => s.transactions);
   const categories = useLedgerStore((s) => s.categories);
   const fetchAll = useLedgerStore((s) => s.fetchAll);
-  const theme = useThemeStore((s) => s.theme);
   const setIsMenuOpen = useThemeStore((s) => s.setIsMenuOpen);
   const availableAccounts = accounts.state === "loaded" ? accounts.data : [];
   const availableCategories =
@@ -25,10 +24,6 @@ export function Layout() {
   const [selectedAccountId, setSelectedAccountId] = useState<string | null>(
     null,
   );
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-  }, [theme]);
 
   useEffect(() => {
     if (status.state === "unauthenticated") navigate("/signin");

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuthStore } from "../store/AuthStore";
+import { ThemeToggle } from "../components/ThemeToggle";
 import "../styles/Auth.css";
 
 export function ResetPassword() {
@@ -36,6 +37,7 @@ export function ResetPassword() {
   return (
     <main className="auth-page">
       <section className="auth-card" aria-labelledby="reset-title">
+        <ThemeToggle className="auth-theme-toggle" />
         <header>
           <p className="auth-logo">LedgerPulse</p>
           <h1 id="reset-title" className="auth-title">

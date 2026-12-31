@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuthStore } from "../store/AuthStore";
+import { ThemeToggle } from "../components/ThemeToggle";
 import { Eye, EyeOff } from "lucide-react";
 import "../styles/Auth.css";
 
@@ -36,6 +37,7 @@ export function SignIn() {
   return (
     <main className="auth-page">
       <section className="auth-card" aria-labelledby="signin-title">
+        <ThemeToggle className="auth-theme-toggle" />
         <header>
           <p className="auth-logo">LedgerPulse</p>
           <h1 id="signin-title" className="auth-title">
@@ -84,6 +86,7 @@ export function SignIn() {
               <button
                 type="button"
                 className="show-password-btn"
+                style={{ color: "var(--auth-text)" }}
                 aria-label={showPassword ? "Hide Password" : "Show Password"}
                 onClick={() => setShowPassword(!showPassword)}
               >

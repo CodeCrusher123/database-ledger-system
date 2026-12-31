@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { useAuthStore } from "./store/AuthStore";
+import { useThemeStore } from "./store/ThemeStore";
 import { SignIn } from "./pages/SignIn";
 import { SignUp } from "./pages/SignUp";
 import { ResetPassword } from "./pages/ResetPassword";
@@ -13,6 +14,16 @@ import "./styles/Theme.css";
 import { useEffect } from "react";
 import { Layout } from "./layout/Layout";
 
+function ThemeSync() {
+  const theme = useThemeStore((s) => s.theme);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
+
+  return null;
+}
+
 function App() {
   useEffect(() => {
     const cleanup = useAuthStore.getState().initAuthListener();
@@ -21,6 +32,7 @@ function App() {
 
   return (
     <BrowserRouter>
+      <ThemeSync />
       <Routes>
         {/*Auth pages - NO components */}
         <Route path="/signin" element={<SignIn />} />
@@ -38,7 +50,7 @@ function App() {
 
         {/*Default and Fallback*/}
         <Route path="/" element={<Navigate to="/signin" />} />
-        <Route path="*" element={<Navigate to="/dashboard" />} />
+        <Route path="*" element={<Navigate to="/signin" />} />
       </Routes>
     </BrowserRouter>
   );

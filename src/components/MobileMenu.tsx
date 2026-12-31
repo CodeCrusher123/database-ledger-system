@@ -1,8 +1,9 @@
 import { useThemeStore } from "../store/ThemeStore";
 import { useAuthStore } from "../store/AuthStore";
+import { ThemeToggle } from "./ThemeToggle";
 import { GithubIcon } from "../icons/GitHubIcon";
 import { LinkedinIcon } from "../icons/LinkedIn";
-import { Sun, Moon, LogOut, ExternalLink, User } from "lucide-react";
+import { LogOut, ExternalLink, User } from "lucide-react";
 import { useEffect } from "react";
 import "../styles/MobileMenu.css";
 
@@ -10,8 +11,6 @@ export function MobileMenu() {
   const signOut = useAuthStore((s) => s.signOut);
   const isMenuOpen = useThemeStore((s) => s.isMenuOpen);
   const setIsMenuOpen = useThemeStore((s) => s.setIsMenuOpen);
-  const theme = useThemeStore((s) => s.theme);
-  const toggleTheme = useThemeStore((s) => s.toggleTheme);
 
   useEffect(() => {
     if (!isMenuOpen) return;
@@ -62,17 +61,7 @@ export function MobileMenu() {
             {/* General Preferences */}
             <div className="mobile-menu-section">
               <span className="mobile-menu-section-label">Preferences</span>
-              <button
-                type="button"
-                className="mobile-menu-item"
-                onClick={toggleTheme}
-              >
-                <span>Theme</span>
-                <div className="mobile-menu-item-action">
-                  {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
-                  <span>{theme === "dark" ? "Dark" : "Light"}</span>
-                </div>
-              </button>
+              <ThemeToggle className="mobile-menu-item" />
             </div>
 
             {/* Developer & Social Links */}
