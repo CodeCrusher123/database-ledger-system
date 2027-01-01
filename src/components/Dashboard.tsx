@@ -284,7 +284,7 @@ export function Dashboard() {
             View analytics →
           </button>
         </div>
-        <SpendingDistributionChart />
+        <SpendingDistributionChart showHeader={false} />
         <button
           type="button"
           className="secondary-btn"

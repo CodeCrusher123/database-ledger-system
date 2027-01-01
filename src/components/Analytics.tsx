@@ -88,7 +88,7 @@ export function Analytics() {
         </article>
       </div>
       <ExpenseByCategoryChart />
-      <SpendingDistributionChart />
+      <SpendingDistributionChart showHeader={true} />
       <SpendingTrendChart />
     </section>
   );
