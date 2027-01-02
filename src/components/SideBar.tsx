@@ -2,6 +2,7 @@ import { NavLink } from "react-router-dom";
 import { useLedgerStore } from "../store/LedgerStore";
 import type { AccountType } from "../utilities/LedgerTypes";
 import { HamburgerMenu } from "./DesktopMenu";
+import { UserProfileCard } from "./UpdateProfileCard";
 import "../styles/SideBar.css";
 
 export const menuArray = [
@@ -117,6 +118,7 @@ export function SideBar({ selectedAccountId, onSelectAccount }: SideBarProps) {
         />
       </div>
       <div className="sidebar-footer">
+        <UserProfileCard />
         <HamburgerMenu />
       </div>
     </div>

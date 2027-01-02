@@ -75,6 +75,7 @@
 .accounts-container {
   flex: 1;
   min-height: 0;
+  padding-right: 4px;
 }
 
 .accounts-container ul {
@@ -84,6 +85,30 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+
+/* Firefox */
+.accounts-container {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+}
+
+/* Chrome, Edge, Brave, Safari */
+.accounts-container::-webkit-scrollbar {
+  width: 5px;
+}
+
+.accounts-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.accounts-container::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-radius: 9999px;
+}
+
+.accounts-container::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(229, 198, 135, 0.45); /* subtle gold tint on hover */
 }
 
 .sidebar-account-state {
