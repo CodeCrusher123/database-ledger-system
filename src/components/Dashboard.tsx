@@ -199,7 +199,6 @@ export function Dashboard() {
                   type="text"
                   placeholder="name of your New Account"
                   required
-                  autoFocus
                 />
 
                 {formError && <p role="alert">{formError}</p>}

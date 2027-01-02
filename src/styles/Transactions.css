@@ -150,6 +150,7 @@
   border: 1px solid var(--border);
   border-radius: 8px;
   color: var(--text);
+  font-size: 16px;
 }
 
 .transaction-cancel-btn:focus-visible {
