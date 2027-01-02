@@ -75,4 +75,37 @@ export const useAuthStore = create<AuthStore>()((set) => ({
       subscription.unsubscribe();
     };
   },
+  updateDisplayName: async (name) => {
+    // 1. Clean & validate
+    const sanitized = name.trim().replace(/[<>]/g, "");
+    if (sanitized.length < 2 || sanitized.length > 40) {
+      return { error: "Name must be between 2 and 40 characters." };
+    }
+
+    // 2. Update Supabase user_metadata
+    const { data, error } = await supabase.auth.updateUser({
+      data: { full_name: sanitized },
+    });
+
+    if (error) {
+      return { error: error.message };
+    }
+
+    // 3. Immediate sync inside your discriminated union `status`
+    if (data.user) {
+      set((state) => {
+        if (state.status.state === "authenticated") {
+          return {
+            status: {
+              ...state.status,
+              user: data.user,
+            },
+          };
+        }
+        return state;
+      });
+    }
+
+    return { error: null };
+  },
 }));

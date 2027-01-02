@@ -5,6 +5,7 @@ import { GithubIcon } from "../icons/GitHubIcon";
 import { LinkedinIcon } from "../icons/LinkedIn";
 import { LogOut, ExternalLink, User } from "lucide-react";
 import { useEffect } from "react";
+import { UserProfileCard } from "./UpdateProfileCard";
 import "../styles/MobileMenu.css";
 
 export function MobileMenu() {
@@ -58,6 +59,12 @@ export function MobileMenu() {
               </span>
             </div>
 
+            {/* User Profile & Inline Name Editor */}
+            <div className="mobile-menu-section">
+              <span className="mobile-menu-section-label">Account</span>
+              <UserProfileCard />
+            </div>
+
             {/* General Preferences */}
             <div className="mobile-menu-section">
               <span className="mobile-menu-section-label">Preferences</span>
@@ -100,7 +107,7 @@ export function MobileMenu() {
 
               {/* LinkedIn */}
               <a
-                href="https://linkedin.com/in/placeholder"
+                href="https://www.linkedin.com/in/nilakesh-barman/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mobile-menu-item"

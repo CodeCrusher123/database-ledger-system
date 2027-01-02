@@ -13,4 +13,5 @@ export interface AuthStore {
   signOut: () => Promise<{ error: Error | null }>;
   resetPassword: (email: string) => Promise<{ error: Error | null }>;
   initAuthListener: () => void;
+  updateDisplayName: (name: string) => Promise<{ error: string | null }>;
 }
